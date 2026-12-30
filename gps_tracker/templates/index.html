@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart GPS Tracker</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>GPS Tracker</h2>
+        <p class="subtitle">Smart Location Monitoring</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#geofence">Geofencing</a>
+            <a href="#alerts">Alerts</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Location Dashboard</h1>
+                <p>Monitor your device location and safety.</p>
+            </div>
+            <span class="status" id="trackingStatus">
+                Tracking inactive
+            </span>
+        </header>
+
+        <section class="stats" id="dashboard">
+
+            <div class="stat-card">
+                <h3>Latitude</h3>
+                <p id="latitude">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Longitude</h3>
+                <p id="longitude">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>GPS Accuracy</h3>
+                <p id="accuracy">--</p>
+            </div>
+
+        </section>
+
+        <section class="map-section">
+            <h2>Live Location Map</h2>
+            <div id="map"></div>
+        </section>
+
+        <section class="geofence-section" id="geofence">
+
+            <h2>Geofence Settings</h2>
+
+            <div class="controls">
+                <label for="radius">Geofence Radius (meters)</label>
+
+                <input
+                    type="number"
+                    id="radius"
+                    value="200"
+                    min="10"
+                    max="10000"
+                >
+
+                <button id="createGeofence">
+                    Create Geofence
+                </button>
+
+                <button id="removeGeofence" class="secondary">
+                    Remove Geofence
+                </button>
+            </div>
+
+            <p id="geofenceStatus">
+                No geofence created.
+            </p>
+
+        </section>
+
+        <section class="alerts-section" id="alerts">
+            <h2>Geofence Alerts</h2>
+            <div id="alertList">
+                <p>No alerts yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="{{ url_for('static', filename='js/geofence.js') }}"></script>
+
+</body>
+</html>
