@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GPS Vehicle Tracking</title>
+
+<!-- Leaflet Map CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f4f6f9;
+    }
+
+    h1, h2 {
+        text-align: center;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background:white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .info {
+        background: #eef3ff;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 8px;
+    }
+
+    button {
+        padding: 12px 18px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+        background: #2563eb;
+    }
+
+    button:disabled {
+        background: gray;
+        cursor: not-allowed;
+    }
+
+    #map {
+        height: 400px;
+        margin-top: 20px;
+        border-radius: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background: #2563eb;
+        color: white;
+    }
+
+    #status {
+        font-weight: bold;
+        color: #2563eb;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<h1>Smart GPS Vehicle Tracking System</h1>
+
+<h2>Live GPS Tracking</h2>
+
+<div class="info">
+
+    <p>Status: <span id="status">Not Started</span></p>
+
+    <p>Latitude: <span id="latitude">--</span></p>
+
+    <p>Longitude: <span id="longitude">--</span></p>
+
+    <p>Accuracy: <span id="accuracy">--</span></p>
+
+    <p>Last Updated: <span id="updatedTime">--</span></p>
+
+</div>
+
+<button id="startBtn">Start Tracking</button>
+
+<button id="stopBtn" disabled>Stop Tracking</button>
+
+<button id="checkpointBtn" disabled>
+    Save GPS Checkpoint
+</button>
+<button id="autoBtn" disabled>
+    Start Automatic Checkpoints
+</button>
+
+<button id="stopAutoBtn" disabled>
+    Stop Automatic Checkpoints
+</button>
+
+<h2>Current Vehicle Location</h2>
+
+<div id="map"></div>
+
+<h2>GPS Checkpoint History</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Accuracy</th>
+                <th>Date and Time</th>
+            </tr>
+        </thead>
+
+        <tbody id="checkpointTable">
+
+        </tbody>
+
+    </table>
+    <br>
+
+<button id="exportBtn">
+    Export GPS Data
+</button>
+
+</div>
+
+
+</div>
+
+<!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Your GPS JavaScript -->
+<script src="gps.js"></script>
+
+</body>
+</html>
